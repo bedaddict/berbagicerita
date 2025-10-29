@@ -1,0 +1,62 @@
+{
+  "name": "Story App - Submission 2",
+  "short_name": "Story App",
+  "description": "Aplikasi PWA untuk berbagi cerita lokasi.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#EFF5D2",
+  "theme_color": "#C6D870",
+  "icons": [
+    {
+      "src": "images/icons/kecil.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/icons/gede.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+
+  "screenshots": [
+    {
+      "src": "images/screenshots/ss-home.png",
+      "type": "image/png",
+      "sizes": "1080x1920",
+      "form_factor": "wide"
+    },
+    {
+      "src": "images/screenshots/ss-add.png",
+      "type": "image/png",
+      "sizes": "1080x1920",
+      "form_factor": "wide"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Tambah Cerita Baru",
+      "short_name": "Tambah",
+      "description": "Buka halaman untuk menambah cerita baru",
+      "url": "/index.html#/add-story",
+      "icons": [
+        {
+          "src": "images/icons/kecil.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Lihat Favorit",
+      "short_name": "Favorit",
+      "description": "Buka halaman cerita favorit",
+      "url": "/index.html#/favorites",
+      "icons": [
+        {
+          "src": "images/icons/kecil.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

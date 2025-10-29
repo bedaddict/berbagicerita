@@ -1,0 +1,449 @@
+/* Palet Warna Kamu */
+:root {
+  --bg-color: #EFF5D2;      /* Krem/hijau pucat */
+  --text-color: #556B2F;     /* Hijau tua (Teks) */
+  --accent-color: #8FA31E;   /* Hijau cerah (Tombol) */
+  --card-color: #FFFFFF;     /* Putih untuk card/form */
+  --hover-color: #C6D870;    /* Hijau muda (Hover) */
+  --border-color: #e0e0e0;
+}
+
+/* --- Global Reset & Body --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Skip to Content (Kriteria 4 Advance) --- */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.5rem 1rem;
+  background-color: var(--accent-color);
+  color: var(--text-color);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-150%); /* Sembunyi di atas layar */
+  transition: transform 0.2s ease-in-out;
+  z-index: 9999;
+}
+
+.skip-link:focus {
+  transform: translateY(0); /* Muncul saat di-Tab */
+}
+
+/* --- Header & Navigasi (Kriteria 4 Skilled) --- */
+header {
+  background-color: var(--hover-color);
+  padding: 1rem 0;
+}
+
+.main-header {
+  /* Ini dari chat sebelumnya, biarkan saja */
+  width: 95%; 
+  margin: 0 auto;
+  
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+/* --- Tombol Hamburger (Default Mobile) --- */
+.drawer-button {
+  display: block; /* Muncul di mobile */
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+/* --- Drawer Navigasi (Default Mobile) --- */
+.navigation-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 250px;
+  background-color: var(--bg-color);
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  transform: translateX(-100%); /* Sembunyi di kiri */
+  transition: transform 0.3s ease-out;
+  z-index: 999;
+}
+
+.navigation-drawer.open {
+  transform: translateX(0); /* Muncul saat class 'open' ditambah JS */
+}
+
+.nav-list {
+  list-style: none;
+  padding-top: 4rem; /* Kasih jarak dari atas */
+  display: flex;
+  flex-direction: column; /* Susun ke bawah di mobile */
+  gap: 0;
+}
+
+.nav-list a {
+  display: block;
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+.nav-list a:hover {
+  background-color: var(--hover-color);
+}
+
+/* --- Tampilan Desktop (Breakpoint 768px) --- */
+@media (min-width: 768px) {
+  .drawer-button {
+    display: none; /* Sembunyikan tombol hamburger di desktop */
+  }
+
+  .navigation-drawer {
+    /* Reset semua style mobile */
+    position: static;
+    height: auto;
+    width: auto;
+    background-color: transparent;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .nav-list {
+    padding-top: 0;
+    flex-direction: row; /* Susun ke samping di desktop */
+    gap: 1.5rem;
+  }
+
+  .nav-list a {
+    padding: 0;
+  }
+
+  .nav-list a:hover {
+    background-color: transparent;
+    color: var(--accent-color);
+  }
+}
+
+/* --- Main Content --- */
+main {
+  flex: 1; /* Membuat main content mengisi sisa ruang */
+  width: 95%;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* --- Styling Form (Register & Login) --- */
+.form-container {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 2.5rem;
+  background-color: var(--card-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.form-container h1 { 
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  color: var(--text-color);
+}
+
+.form-container p {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #666;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+.form-group input:focus {
+  outline: 2px solid var(--accent-color);
+  border-color: transparent;
+}
+
+/* --- Styling Tombol --- */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--accent-color);
+  color: var(--text-color);
+  width: 100%; /* Buat tombol jadi full width */
+}
+
+.btn-primary:hover {
+  background-color: var(--hover-color);
+}
+
+.auth-link {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+.auth-link a {
+  color: var(--accent-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+.auth-link a:hover {
+  text-decoration: underline;
+}
+
+/* --- View Transition --- */
+/* Memberi nama pada transisi default */
+::view-transition-old(root) {
+  animation: fade-out 0.3s ease-out both;
+}
+::view-transition-new(root) {
+  animation: fade-in 0.3s ease-in both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.alert {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+  background-color: #f8d7da; /* Warna merah muda */
+  color: #721c24; /* Warna merah tua */
+  border: 1px solid #f5c6cb;
+}
+
+/* --- Styling Home Page --- */
+.home-page h2 {
+  font-size: 1.8rem;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--hover-color);
+  padding-bottom: 0.5rem;
+}
+
+.story-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.story-card {
+  background-color: var(--card-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+.story-card:hover {
+  transform: translateY(-5px);
+}
+
+.story-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.story-info {
+  padding: 1rem;
+}
+
+.story-author {
+  font-size: 1.25rem;
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+
+.story-description {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 1rem;
+  /* Batasi deskripsi jadi 3 baris */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.story-date {
+  font-size: 0.8rem;
+  color: #888;
+  text-align: right;
+}
+
+/* --- Container Peta (Persiapan) --- */
+.story-map {
+  width: 100%;
+  height: 400px;
+  background-color: #eee; /* Warna placeholder sebelum peta di-load */
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+/* --- Styling Tombol Logout --- */
+.logout-button {
+  background: none;
+  border: none;
+  font: inherit; /* Ambil font dari parent (nav-list a) */
+  color: var(--text-color);
+  font-weight: 500;
+  cursor: pointer;
+  padding: 1rem 1.5rem;
+  width: 100%;
+  text-align: left;
+}
+
+.logout-button:hover {
+  background-color: var(--hover-color);
+}
+
+/* Di desktop, samakan juga */
+@media (min-width: 768px) {
+  .logout-button {
+    padding: 0;
+  }
+  .logout-button:hover {
+    background-color: transparent;
+    color: var(--accent-color);
+  }
+}
+
+/* --- Styling Tombol Kriteria 4 (Favorit & Hapus) --- */
+
+/* Style untuk tombol outline (Favorit) */
+.btn-outline {
+  background-color: transparent;
+  color: var(--accent-color);
+  border: 2px solid var(--accent-color);
+  width: 100%;
+  margin-top: 1rem;
+}
+.btn-outline:hover {
+  background-color: var(--hover-color);
+  color: var(--text-color);
+  border-color: var(--hover-color);
+}
+.btn-outline:disabled {
+  background-color: #eee;
+  color: #aaa;
+  border-color: #ddd;
+  cursor: not-allowed;
+}
+
+/* Style untuk tombol merah (Hapus) */
+.btn-danger {
+  background-color: #E50914;
+  color: white;
+  width: 100%;
+  margin-top: 1rem;
+}
+.btn-danger:hover {
+  background-color: #b20710;
+}
+
+/* --- Styling Tombol Notifikasi --- */
+.notification-button {
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 1rem 1.5rem;
+  width: 100%;
+  text-align: left;
+  border-radius: 4px; /* Samakan dengan btn */
+  margin: 0.5rem 1rem; /* Kasih sedikit margin */
+  /* Ambil style dari btn-outline */
+  color: var(--accent-color);
+  border: 2px solid var(--accent-color);
+}
+.notification-button:hover {
+  background-color: var(--hover-color);
+  color: var(--text-color);
+  border-color: var(--hover-color);
+}
+.notification-button.subscribed { /* Style saat sudah subscribe */
+  background-color: var(--accent-color);
+  color: var(--text-color);
+  border-color: var(--accent-color);
+}
+.notification-button.subscribed:hover {
+   background-color: var(--hover-color);
+   border-color: var(--hover-color);
+}
+
+/* Di desktop, samakan juga */
+@media (min-width: 768px) {
+  .notification-button {
+    padding: 0.5rem 1rem; /* Sedikit padding di desktop */
+    width: auto;
+    margin: 0;
+  }
+}
+
+/* --- Styling Search Box (Kriteria 4 Skilled) --- */
+.search-container {
+  margin-bottom: 1.5rem;
+}
+
+#search-favorite {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+#search-favorite:focus {
+  outline: 2px solid var(--accent-color);
+  border-color: transparent;
+}
